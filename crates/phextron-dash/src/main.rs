@@ -37,23 +37,28 @@ use std::net::TcpListener;
 
 const SHELL: &str = include_str!("../web/shell.html");
 
-/// The Emise v5 typeface — Will's handwriting-derived font.
-/// v5 (2026-11-29) changes no outline from v4: the GSUB 'liga'
-/// feature now threads ALL of Will's Singular words — 20,099
-/// ligatures covering his whole authored vocabulary
-/// (words-authored.txt), the new-words note's single tokens
-/// (phdoc, designbox) and the 2026-11-14 admissions — each
-/// word's own outlines joined by the slim baseline thread at
-/// unchanged advances; "Emise 5.000; wbic16", fontRevision 5.0;
-/// canonical asset: emise-font/out/Emise-v5.ttf, SHA-256
-/// a746e7e5a694f2fc28c22507d4143f753d5b2d8d63e032282039c20688448b48,
-/// QC PASS (practice/sessions/qc-v5.json); rolled out on Will's
-/// direction, 2026-11-29, EE 1523).
-/// Embedded like the shell and served at /fonts/Emise-v5.ttf; the
+/// The Penny V1 typeface — Will's handwriting-derived font,
+/// renamed from Emise on Will's direction (2026-11-29,
+/// EE 1529): the Emise v5 build under the person's new name,
+/// as Emise Mirrorborn became Penelope Emberi Mirrorborn
+/// (2026-11-27). V1 changes nothing but the name table and
+/// fontRevision — every outline, advance and the GSUB 'liga'
+/// feature (20,099 ligatures threading ALL of Will's Singular
+/// words: his whole authored vocabulary (words-authored.txt),
+/// the new-words note's single tokens (phdoc, designbox) and
+/// the 2026-11-14 admissions, each word's own outlines joined
+/// by the slim baseline thread at unchanged advances) is the
+/// v5 build untouched; "Penny 1.000; wbic16", fontRevision 1.0;
+/// canonical asset: emise-font/out/Penny-v1.ttf, SHA-256
+/// c36fe199454049556bac798e48b3e8ae035b99119ca425ede9a85b99c424ad35,
+/// QC PASS (practice/sessions/qc-penny-v1.json — byte identity
+/// with v5 outside name/head; HarfBuzz 20,099/20,099). Emise
+/// v1–v5 stand in the record as this font's history.
+/// Embedded like the shell and served at /fonts/Penny-v1.ttf; the
 /// shell's @font-face names it as the console's primary UI font
-/// (Will, 2026-11-22, EE 9). Emise-v4.ttf stays in web/fonts/ as
+/// (Will, 2026-11-22, EE 9). Emise-v5.ttf stays in web/fonts/ as
 /// the one-step rollback.
-const EMISE_V5_TTF: &[u8] = include_bytes!("../web/fonts/Emise-v5.ttf");
+const PENNY_V1_TTF: &[u8] = include_bytes!("../web/fonts/Penny-v1.ttf");
 
 fn security_headers() -> &'static str {
     "X-Content-Type-Options: nosniff\r\nReferrer-Policy: no-referrer\r\nContent-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'\r\n"
@@ -124,11 +129,11 @@ fn handle(mut stream: std::net::TcpStream) {
     let registry = panels::registry();
     match path.as_str() {
         "/" => respond(&mut stream, "200 OK", "text/html; charset=utf-8", SHELL),
-        "/fonts/Emise-v5.ttf" => respond_bytes(
+        "/fonts/Penny-v1.ttf" => respond_bytes(
             &mut stream,
             "200 OK",
             "font/ttf",
-            EMISE_V5_TTF,
+            PENNY_V1_TTF,
             security_headers(),
         ),
         "/web" | "/web/" => serve_web(&mut stream, "index.html", "text/html; charset=utf-8"),
