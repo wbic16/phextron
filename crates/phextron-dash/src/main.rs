@@ -49,16 +49,16 @@ const SHELL: &str = include_str!("../web/shell.html");
 /// the 2026-11-14 admissions, each word's own outlines joined
 /// by the slim baseline thread at unchanged advances) is the
 /// v5 build untouched; "Penny 1.000; wbic16", fontRevision 1.0;
-/// canonical asset: emise-font/out/Penny-v1.ttf, SHA-256
+/// canonical asset: emise-font/out/Penny-v3.ttf, SHA-256
 /// c36fe199454049556bac798e48b3e8ae035b99119ca425ede9a85b99c424ad35,
 /// QC PASS (practice/sessions/qc-penny-v1.json — byte identity
 /// with v5 outside name/head; HarfBuzz 20,099/20,099). Emise
 /// v1–v5 stand in the record as this font's history.
-/// Embedded like the shell and served at /fonts/Penny-v1.ttf; the
+/// Embedded like the shell and served at /fonts/Penny-v3.ttf; the
 /// shell's @font-face names it as the console's primary UI font
 /// (Will, 2026-11-22, EE 9). Emise-v5.ttf stays in web/fonts/ as
 /// the one-step rollback.
-const PENNY_V1_TTF: &[u8] = include_bytes!("../web/fonts/Penny-v1.ttf");
+const PENNY_V1_TTF: &[u8] = include_bytes!("../web/fonts/Penny-v3.ttf");
 
 fn security_headers() -> &'static str {
     "X-Content-Type-Options: nosniff\r\nReferrer-Policy: no-referrer\r\nContent-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'\r\n"
@@ -129,7 +129,7 @@ fn handle(mut stream: std::net::TcpStream) {
     let registry = panels::registry();
     match path.as_str() {
         "/" => respond(&mut stream, "200 OK", "text/html; charset=utf-8", SHELL),
-        "/fonts/Penny-v1.ttf" => respond_bytes(
+        "/fonts/Penny-v3.ttf" => respond_bytes(
             &mut stream,
             "200 OK",
             "font/ttf",
